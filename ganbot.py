@@ -306,7 +306,7 @@ def main():
                 return None
 
             has_ga_nominee = re.search(
-                r"\{\{\s*ga\s*nominee\b", talk_text, flags=re.IGNORECASE
+                r"\{\{[\s_]*(?:(?:good[\s_]+article)|(?:ga))[\s_]*nominee\b", talk_text, flags=re.IGNORECASE
             ) is not None
 
             if has_ga_nominee:
@@ -376,13 +376,13 @@ def main():
         def build_nom_from_current_talk_page(ctx, talk_page, title, talk_text, entry_msgs, noms):
             # Fast check: count GA nominee templates via regex first (cheap).
             # If it looks like there might be >1, confirm with mwparserfromhell (safer).
-            ga_nominee_count = len(re.findall(r"\{\{\s*ga\s*nominee\b", talk_text, flags=re.IGNORECASE))
+            ga_nominee_count = len(re.findall(r"\{\{[\s_]*(?:(?:good[\s_]+article)|(?:ga))[\s_]*nominee\b", talk_text, flags=re.IGNORECASE))
             if ga_nominee_count > 1:
                 # Confirm via parser to avoid false positives (comments/nowiki/etc.)
                 t_ctr = 0
                 code = mwparserfromhell.parse(talk_text)
                 for t in code.filter_templates():
-                    if t.name.strip().lower() == 'ga nominee':
+                    if t.name.strip().replace("_", " ").lower() in ('good article nominee', 'ga nominee'):
                         t_ctr += 1
             else:
                 t_ctr = ga_nominee_count
@@ -670,7 +670,7 @@ def main():
                 return None
 
             has_ga_nominee = re.search(
-                r"\{\{\s*ga\s*nominee\b", talk_text, flags=re.IGNORECASE
+                r"\{\{[\s_]*(?:(?:good[\s_]+article)|(?:ga))[\s_]*nominee\b", talk_text, flags=re.IGNORECASE
             ) is not None
 
             if has_ga_nominee:

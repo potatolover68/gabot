@@ -1243,7 +1243,7 @@ class Nom:
         - new_GAN_text is the modified nominee template text ('' if not modified)
         - found_template indicates whether a GA nominee template was found
         """
-        gan_re = re.search(r'{{GA\s?nominee', talk_text)
+        gan_re = re.search(r'\{\{[\s_]*(?:(?:good[\s_]+article)|(?:ga))[\s_]*nominee\b', talk_text, flags=re.IGNORECASE)
         if gan_re is None:
             return talk_text, '', False
 
@@ -1392,7 +1392,7 @@ class Nom:
             return False
         already_transcluded = self.is_transcluded_text(talk_page_text)
         testing_page = pywikibot.Page(site, "User talk:ChristieBot/Test")
-        GAN_re = re.search(r'{{GA\s?nominee', talk_page_text)  # use already-fetched text
+        GAN_re = re.search(r'\{\{[\s_]*(?:(?:good[\s_]+article)|(?:ga))[\s_]*nominee\b', talk_page_text)  # use already-fetched text
         update_status = True
         new_GAN_text = ''
         transclusion = ''
@@ -2800,7 +2800,7 @@ class GAN:
         """
         Return the full GA nominee template text ('{{GA nominee ...}}') from article_text, or None.
         """
-        gan_re = re.search(r'{{GA[ ]?nominee', article_text, flags=re.IGNORECASE)
+        gan_re = re.search(r'\{\{[\s_]*(?:(?:good[\s_]+article)|(?:ga))[\s_]*nominee\b', article_text, flags=re.IGNORECASE)
         if gan_re is None:
             return None
         gan_start = gan_re.span()[0]
